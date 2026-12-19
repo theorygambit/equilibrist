@@ -86,6 +86,17 @@ export function LibraryScreen() {
                 </li>
               );
             })}
+            {catalog.span("conclusion") && (
+              <li>
+                <Link className="chapter-row" to={`read/${catalog.at(catalog.span("conclusion")!.start).key}`}>
+                  <span className="chapter-row__n">E</span>
+                  <span className="chapter-row__text">
+                    <strong>Conclusion</strong>
+                    <small>{catalog.span("conclusion")!.count} pages</small>
+                  </span>
+                </Link>
+              </li>
+            )}
           </ul>
         )}
       </div>
