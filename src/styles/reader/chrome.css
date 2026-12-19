@@ -1,0 +1,112 @@
+/* Controls that float over the page: top bar, dock, edge scrubber, chips. */
+
+.rd-hairline { position: absolute; top: 0; left: 0; height: 2px; width: calc(var(--frac, 0) * 100%); background: var(--gilt); z-index: 40; pointer-events: none; }
+
+.rd-bar, .rd-dockwrap { transition: transform 0.45s var(--ease-settle), opacity 0.3s var(--ease-out); }
+/* Keep the bar text sharp in the iPhone home screen app: no lingering scaled compositing layer, full device pixels. */
+.rd-bar--top { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.rd-viewer[data-chrome="on"] .rd-bar--top, .rd-viewer[data-chrome="on"] .rd-dockwrap { transform: none; opacity: 1; will-change: auto; }
+.rd-bar--top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: calc(var(--top-h) + var(--safe-top));
+  padding: var(--safe-top) 0.5rem 0 0.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.rd-bar__actions { display: flex; }
+.rd-viewer[data-chrome="off"] .rd-bar--top { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+.rd-viewer[data-chrome="off"] .rd-dockwrap { transform: translateY(140%); opacity: 0; pointer-events: none; }
+
+.rd-brand { display: flex; align-items: center; gap: 0.55rem; min-width: 0; padding: 0.3rem 0.6rem 0.3rem 0.5rem; border-radius: 14px; text-align: left; }
+.rd-brand:hover { background: var(--surface); }
+.rd-brand__mark { color: var(--gilt); display: grid; }
+.rd-brand__text { display: grid; line-height: 1.05; min-width: 0; }
+.rd-brand__kicker { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-brand__title { font-family: var(--font-display); font-weight: 500; font-size: 1.55rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Dock ---------- */
+.rd-dockwrap { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 0.7rem); z-index: 20; display: flex; justify-content: center; padding: 0 0.75rem; pointer-events: none; }
+.rd-dock {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 2.9rem minmax(7.4rem, 1fr) 2.9rem 2.9rem;
+  align-items: center;
+  gap: 0.15rem;
+  width: min(100%, 24rem);
+  padding: 0.35rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 1.7rem;
+  background: var(--paper);
+  box-shadow: var(--lift);
+}
+.rd-dock .rd-icon-btn { width: 2.9rem; height: 2.9rem; }
+.rd-readout { display: grid; justify-items: center; align-content: center; min-height: 2.9rem; border-radius: 1.2rem; line-height: 1; transition: background 0.2s; }
+.rd-readout:hover { background: var(--surface); }
+.rd-readout strong { font-family: var(--font-display); font-weight: 500; font-size: 1.85rem; font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0.01em; }
+.rd-readout small { margin-top: 0.1rem; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.08em; color: var(--text-3); }
+
+/* A quiet number while the controls are away. */
+.rd-mini { position: absolute; left: 50%; bottom: calc(0.7rem + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 0.05rem 0.85rem; border: 1px solid var(--border); border-radius: 999px; background: var(--paper); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--text-2); opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease-out); z-index: 9; }
+.rd-viewer[data-chrome="off"] .rd-mini { opacity: 1; }
+
+/* ---------- Edge scrubber ---------- */
+.rd-rail {
+  position: absolute;
+  right: 0;
+  top: calc(var(--top-h) + var(--safe-top) + 0.6rem);
+  bottom: calc(env(safe-area-inset-bottom) + 6rem);
+  width: 2.3rem;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0.8;
+  outline-offset: -2px;
+  transition: top 0.45s var(--ease-settle), bottom 0.45s var(--ease-settle), opacity 0.2s;
+}
+.rd-viewer[data-chrome="off"] .rd-rail { top: calc(var(--safe-top) + 1rem); bottom: calc(env(safe-area-inset-bottom) + 2.6rem); }
+.rd-rail.rd-is-active { opacity: 1; }
+.rd-rail__grab { position: absolute; right: 0; top: calc(var(--frac, 0) * 100%); width: 2.6rem; height: 3.6rem; transform: translateY(-50%); pointer-events: auto; touch-action: none; cursor: grab; border-radius: 1rem; outline-offset: -4px; }
+.rd-rail.rd-is-active .rd-rail__grab { cursor: grabbing; }
+.rd-rail__track { position: absolute; inset: 0 0 0 auto; width: 100%; }
+.rd-rail__line { position: absolute; right: 0.62rem; z-index: 0; top: 0; bottom: 0; width: 2px; margin-right: -1px; border-radius: 2px; background: var(--border-strong); }
+.rd-rail__tick { position: absolute; right: 0.62rem; width: 7px; height: 1px; margin: 0 0 0 0; transform: translateX(3.5px); background: var(--text-3); pointer-events: none; }
+.rd-rail__tick--part { width: 9px; height: 1px; transform: translateX(4.5px); background: var(--text-2); }
+.rd-rail__tick--section { width: 16px; height: 2px; transform: translateX(8px); background: var(--gilt); }
+/* The part numbers sit on a slim ruler so they stay legible over the page. */
+.rd-rail__track::before { content: ""; position: absolute; top: -0.5rem; bottom: -0.5rem; right: 0.05rem; width: 1.75rem; border-radius: 0.9rem; background: var(--paper); border: 1px solid var(--border); opacity: 0.94; transition: opacity 0.3s var(--ease-out); }
+.rd-rail__label { position: absolute; right: 1.2rem; transform: translateY(-50%); font-family: var(--font-mono); font-size: 0.5rem; line-height: 1; letter-spacing: 0; color: var(--text-3); pointer-events: none; transition: opacity 0.3s var(--ease-out); }
+.rd-viewer[data-chrome="off"] .rd-rail:not(.rd-is-active) .rd-rail__label { opacity: 0; }
+.rd-viewer[data-chrome="off"] .rd-rail:not(.rd-is-active) .rd-rail__track::before { opacity: 0; }
+.rd-rail__tick--saved { width: 6px; height: 6px; border-radius: 50%; transform: translate(3px, -2px); background: var(--gilt); }
+.rd-rail__thumb { position: absolute; right: 0.62rem; top: calc(var(--frac, 0) * 100%); width: 0.42rem; height: 2.2rem; margin-right: -0.21rem; border-radius: 0.3rem; background: var(--gilt); transform: translateY(-50%); transition: width 0.18s var(--ease-out), height 0.18s var(--ease-out), margin 0.18s var(--ease-out); pointer-events: none; }
+.rd-rail.rd-is-active .rd-rail__thumb { width: 1rem; height: 1rem; margin-right: -0.5rem; border-radius: 50%; box-shadow: 0 0 0 5px var(--gilt-dim); }
+.rd-rail__bubble { position: absolute; right: 2rem; transform: translateY(-50%); display: grid; justify-items: end; min-width: 6.4rem; padding: 0.45rem 1rem 0.5rem; border: 1px solid var(--border-strong); border-radius: 1.1rem; background: var(--paper); box-shadow: var(--lift); line-height: 1.05; pointer-events: none; text-align: right; }
+.rd-rail__bubble strong { font-family: var(--font-display); font-weight: 500; font-size: 2.4rem; font-variant-numeric: lining-nums tabular-nums; }
+.rd-rail__bubble small { max-width: 11rem; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-rail__bubble em { margin-top: 0.25rem; font-style: normal; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gilt); }
+
+/* ---------- Chip and toast ---------- */
+.rd-chip { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 6.2rem); transform: translateX(-50%); z-index: 25; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.6rem; padding: 0 1.1rem 0 0.9rem; border-radius: 999px; background: var(--gilt); color: var(--gilt-ink); font-size: 0.88rem; font-weight: 500; letter-spacing: 0.02em; box-shadow: var(--lift); animation: rd-float-in 0.35s var(--ease-settle); transition: bottom 0.45s var(--ease-settle); white-space: nowrap; }
+.rd-viewer[data-chrome="off"] .rd-chip { bottom: calc(env(safe-area-inset-bottom) + 3.4rem); }
+.rd-toast { position: absolute; left: 50%; top: calc(var(--top-h) + var(--safe-top) + 0.7rem); transform: translateX(-50%); z-index: 30; padding: 0.5rem 1.1rem; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--paper); box-shadow: var(--lift); font-size: 0.85rem; white-space: nowrap; animation: rd-float-in 0.3s var(--ease-settle); }
+.rd-viewer[data-chrome="off"] .rd-toast { top: calc(var(--safe-top) + 1rem); }
+
+@media (min-width: 720px) {
+  .rd-bar--top { padding-left: max(0.4rem, calc((100vw - 60rem) / 2)); padding-right: max(0.5rem, calc((100vw - 60rem) / 2)); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .rd-viewer { --top-h: 3rem; }
+  .rd-brand__title { font-size: 1.3rem; }
+  .rd-rail { bottom: calc(env(safe-area-inset-bottom) + 5.4rem); }
+  .rd-dockwrap { bottom: calc(env(safe-area-inset-bottom) + 0.4rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-bar, .rd-dockwrap, .rd-rail, .rd-chip { transition: none; }
+  .rd-chip, .rd-toast { animation: none; }
+}
