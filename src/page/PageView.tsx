@@ -96,9 +96,10 @@ function Blocks({ blocks, onNote }: { blocks: Block[]; onNote: (id: number) => v
             );
           case "takeaway":
           case "try":
+          case "question":
             return (
               <aside key={i} className={`pg-call pg-call--${b.t}`}>
-                <h2>{b.t === "takeaway" ? "The takeaway" : "Try it"}</h2>
+                <h2>{b.t === "takeaway" ? "The takeaway" : b.t === "try" ? "Try it" : "The question to take with you"}</h2>
                 <p>
                   <Inline text={b.text} onNote={onNote} />
                 </p>
@@ -133,35 +134,53 @@ export function PageView({ entry, onNote }: { entry: PageEntry; onNote: (id: num
     );
   }
 
-  const chapter = entry.chapter!;
+  const chapter = entry.chapter;
   const run = (
     <header className="pg-run">
       <span>{BOOK_TITLE}</span>
       <span>
-        Chapter {two(chapter.number)} <i aria-hidden="true">/</i> {two(entry.page)} of {two(entry.of)}
+        {chapter ? `Chapter ${two(chapter.number)}` : "Closing"} <i aria-hidden="true">/</i> {two(entry.page)} of {two(entry.of)}
       </span>
     </header>
   );
+
+  if (data.kind === "closing") {
+    return (
+      <article className="pg pg--opener pg--closing" data-page={entry.key}>
+        {run}
+        <div className="pg-opener-body">
+          <h1 className="pg-title pg-title--xl">{data.title}</h1>
+          {data.blocks.map((b, k) => (b.t === "p" ? <p key={k} className="pg-p pg-closing-p">{b.text}</p> : null))}
+        </div>
+        <footer className="pg-opener-foot">
+          <small>A reading companion to</small>
+          <strong className="pg-closing-book">{BOOK_BASED_ON}</strong>
+          <span>{BOOK_AUTHOR}</span>
+          <small>{BOOK_SOURCE}</small>
+        </footer>
+      </article>
+    );
+  }
 
   if (data.kind === "opener") {
     return (
       <article className="pg pg--opener" data-page={entry.key}>
         {run}
         <div className="pg-opener-body">
-          <span className="pg-chapter-no">Chapter {two(chapter.number)}</span>
-          <h1 className="pg-title pg-title--xl">{data.title}</h1>
+          <span className="pg-chapter-no">Chapter {two(chapter!.number)}</span>
+          <h1 className={`pg-title pg-title--xl${data.title.split(" ").some((w) => w.length > 11) ? " pg-title--long" : ""}`}>{data.title}</h1>
           <p className="pg-deck">{data.deck}</p>
         </div>
         <footer className="pg-opener-foot">
           <strong>{BOOK_EDITION}</strong>
-          <span>Based on {BOOK_AUTHOR}’s November 2000 draft</span>
+          <span>{data.credit ?? `Based on ${BOOK_AUTHOR}’s November 2000 draft`}</span>
           <small>{data.source}</small>
         </footer>
       </article>
     );
   }
 
-  const notes = chapter.data!.notes;
+  const notes = chapter?.data?.notes ?? [];
   return (
     <article className="pg" data-page={entry.key} data-notes={notes.length}>
       {run}
