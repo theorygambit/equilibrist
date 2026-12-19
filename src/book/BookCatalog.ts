@@ -1,4 +1,4 @@
-import { BOOK_CREDIT, BOOK_EDITION, BOOK_SOURCE, BOOK_TITLE, CHAPTERS, chapterId, pad2 } from "./chapters";
+import { BOOK_CREDIT, BOOK_EDITION, BOOK_SOURCE, BOOK_TITLE, CHAPTERS, CONCLUSION_DATA, chapterId, pad2 } from "./chapters";
 import type { ChapterSlot, PageData, PageEntry } from "./types";
 
 /** The chapter that has been typed in, as the reader sees it. */
@@ -51,6 +51,7 @@ export class BookCatalog {
       if (!slot.data) continue;
       add({ id: chapterId(slot.number), kind: "chapter", slot, title: slot.data.title, name: `Chapter ${slot.number}`, short: `Ch ${slot.number}` }, slot.data.pages, slot);
     }
+    add({ id: "conclusion", kind: "conclusion", slot: null, title: CONCLUSION_DATA.title, name: "Closing", short: "End" }, CONCLUSION_DATA.pages, null);
     this.entries = entries;
     this.spans = spans;
     this.byKey = new Map(entries.map((e, i) => [e.key, i]));
