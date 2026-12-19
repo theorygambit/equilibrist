@@ -1,0 +1,264 @@
+/*
+  The UI system. Loaded last, so it is the one place that decides sizes, spacing and icon weight.
+
+  Sizes      One button is 52px tall. A compact control (header tools, chips, tabs, steppers, icon buttons) is 44px, the
+             smallest comfortable touch target. There is no third size, and no "big" button.
+  Spacing    A 4px scale: --sp-1 4, 2 8, 3 12, 4 16, 5 20, 6 24, 7 32, 8 48. Page gutter is --gutter (20px) everywhere.
+  Rhythm     heading to text 8-12, text to control 16-24, control to control 12, control to list 24.
+  Icons      SVG only (src/shared/Icons.tsx), 1.5 unit strokes, 18px inside buttons, 16px small, 1em inline in text.
+*/
+:root {
+  --gutter: 20px;
+  --btn-h: 52px;
+  --btn-h-sm: 44px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 48px;
+  --ico-stroke: 1.5;
+  --fab-gap: 16px;
+}
+
+/* ------------------------------------------------------------------ icons */
+.ico { stroke-width: var(--ico-stroke); }
+.ico .solid { stroke: none; }
+.btn .ico, .icon-btn .ico, .link-btn .ico, .fab .ico, .chip .ico, .stepper .ico, .intro-toggle .ico { width: 18px; height: 18px; }
+.tool-btn svg { width: 20px; height: 20px; stroke-width: var(--ico-stroke); }
+.teaser-go .ico, .trow-main > .ico, .toc-item > .ico { width: 16px; height: 16px; }
+.ico-inline { display: inline-block; width: 1em; height: 1em; margin: 0 .12em; vertical-align: -.14em; }
+.ico-inline .ico { display: block; width: 100%; height: 100%; }
+.ico.ico-sep { display: inline-block; width: 12px; height: 12px; margin: 0 .5em; vertical-align: -.12em; opacity: .55; stroke-width: 1; }
+.ico { flex: none; }
+
+/* ---------------------------------------------------------------- buttons */
+.btn, .btn-big { min-height: var(--btn-h); padding: 0 var(--sp-6); gap: var(--sp-2); font: 400 13px/1 var(--font-body); letter-spacing: .12em; }
+.btn-sm, .source-actions .btn, .worked-bar .btn { min-height: var(--btn-h-sm); padding: 0 var(--sp-4); font-size: 12px; }
+.icon-btn { width: var(--btn-h-sm); min-height: var(--btn-h-sm); padding: 0; }
+.trow-play.icon-btn { width: 56px; min-height: 0; }
+.read-bar .icon-btn { width: var(--btn-h-sm); }
+.link-btn, .tool-btn { min-height: var(--btn-h-sm); min-width: var(--btn-h-sm); gap: var(--sp-2); font: 400 13px/1 var(--font-body); letter-spacing: .04em; }
+.link-btn { padding: 0 var(--sp-4); }
+.tool-btn { padding: 0; }
+.dock-btn { min-height: var(--btn-h); font: 400 13px/1.2 var(--font-body); letter-spacing: .08em; }
+.chapter-nav .dock-btn { min-height: var(--btn-h); padding: var(--sp-2) var(--sp-4); }
+.resume-go { font: 400 13px/1 var(--font-body); letter-spacing: .12em; text-transform: uppercase; }
+.screen.game .btn { margin-top: var(--sp-4); }
+
+.chip { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--btn-h-sm); padding: 0 var(--sp-4); }
+.chip-done { color: var(--text-2); }
+.chip-done .ico { color: var(--rose-2); }
+.stepper button { display: inline-flex; align-items: center; justify-content: center; min-width: var(--btn-h-sm); min-height: var(--btn-h-sm); padding: 0 var(--sp-3); }
+.stepper b { display: inline-flex; align-items: center; padding: 0 var(--sp-3); font: 400 12px var(--font-mono); border-left: 1px solid var(--line); }
+
+/* a row of buttons: same height, equal widths, wraps as whole buttons, never a stray size */
+.btnrow { align-items: stretch; gap: var(--sp-3); margin-top: var(--sp-6); }
+.btnrow > .btn { flex: 1 1 200px; padding: 0 var(--sp-5); }
+.btn { white-space: nowrap; }
+.btnrow > .chip { flex: 0 0 auto; min-height: var(--btn-h); }
+
+/* a button that follows content in a block always has room above it */
+:where(.teaser, .teaser-body, .worked, .finale, .peek, .meta-out, .fusion, .bsheet-body) > .btn:not(:first-child) { margin-top: var(--sp-4); }
+.teaser { padding: var(--sp-5); }
+.teaser .eyebrow { margin-bottom: var(--sp-2); }
+.teaser header h3 { font: italic 300 24px/1.15 var(--font-display); margin: 0 0 var(--sp-2); }
+.teaser header p { font: 300 14px/1.5 var(--font-body); color: var(--text-2); }
+.teaser-body { margin: var(--sp-4) 0 0; }
+.teaser-out { margin: var(--sp-4) 0 0; min-height: 4.5em; }
+.teaser-go { gap: var(--sp-2); margin-top: var(--sp-4); }
+.worked-bar { margin-top: var(--sp-4); }
+.finale > * + * { margin-top: var(--sp-3); }
+.finale .btn { margin-top: var(--sp-5); }
+
+/* ------------------------------------------------------- lists and text */
+.intro-toggle { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.intro-toggle::after, .intro-toggle[aria-expanded="true"]::after { content: none; }
+.intro .prose { margin-top: var(--sp-4); }
+.rail { top: calc(52px + var(--safe-top)); }
+.rail button, .rail a { display: inline-flex; align-items: center; white-space: nowrap; }
+.rail i { font: 400 11px/1 var(--font-mono); font-style: normal; color: var(--rose-2); margin-right: var(--sp-2); }
+.meta .ico-sep, .eyebrow .ico-sep, .aliases .ico-sep { color: var(--text-3); }
+.aliases { margin: var(--sp-3) 0 0; font: 300 14px/1.5 var(--font-body); color: var(--text-2); }
+.aliases > span:first-child { margin-right: var(--sp-1); color: var(--text-3); }
+.lockline { display: flex; align-items: flex-start; gap: var(--sp-3); }
+.lockline .ico { flex: none; margin-top: 3px; }
+.opening .meta { margin-bottom: var(--sp-1); }
+.opening .btnrow { margin-top: var(--sp-6); }
+
+/* ----------------------------------------------------- gutters, one value */
+.read .col { padding: 0 var(--gutter); }
+.act { padding-left: var(--gutter); padding-right: var(--gutter); }
+.act-pin { padding-left: var(--gutter); padding-right: var(--gutter); }
+.home-bar { padding: 0 var(--gutter); }
+.deck-rail { padding: 4px var(--gutter) 14px; margin: 0 calc(-1 * var(--gutter)); }
+.read-bar.static { margin: 0 calc(-1 * var(--gutter)); }
+.cover-hint { right: var(--gutter); }
+
+/* --------------------------------------------------------------- cover */
+.cover { padding: calc(max(var(--safe-top), 20px) + var(--sp-4)) 0 var(--sp-8); justify-content: center; }
+.cover .hero { margin: 0; }
+.cover-body { padding: 0 var(--gutter); margin-top: var(--sp-4); }
+.cover .eyebrow { margin-bottom: var(--sp-3); }
+.cover .lede { margin: 0; }
+.cover-sub { margin: var(--sp-4) 0 0; }
+.hero-plain { display: grid; gap: var(--sp-3); padding: var(--sp-7) var(--gutter); }
+.hero-plain .display { font-size: clamp(34px, 10vw, 52px); }
+.hero.is-plain { height: auto; }
+
+/* ------------------------------------------- portraits: their frames */
+.opening-fig { left: 0; }
+.finale-fig { margin-bottom: calc(-1 * var(--sp-5)); }
+
+/* ----------------------------------- the Play button over a theory page */
+/* Always sits just above the tab bar, rides it down when it hides, and is never underneath it. */
+.fab { right: var(--gutter); bottom: calc(var(--tab-h) + var(--safe-bottom) + var(--fab-gap)); z-index: 40; min-height: var(--btn-h); padding: 0 var(--sp-5); gap: var(--sp-2); font: 400 13px/1 var(--font-body); letter-spacing: .12em; box-shadow: 0 0 0 1px var(--bg), 0 10px 28px rgba(0, 0, 0, .35); transition: bottom .35s var(--ease-out), opacity .25s; }
+.fab.is-low { bottom: calc(var(--safe-bottom) + var(--fab-gap)); }
+.screen.read { padding-bottom: calc(var(--safe-bottom) + var(--btn-h) + var(--tab-h) + var(--sp-8)); }
+
+/* ------------------------------------------ the bar on top of a list page */
+/* The bar is sticky at the very top of the scroller, so the page must not have its own top padding: that padding was a
+   strip above the bar where scrolled content showed through. The bar carries the safe area itself and is opaque. */
+.screen.page:has(.top-bar) { padding-top: 0; }
+.col > .top-bar { margin: 0 calc(-1 * var(--gutter)); }
+.top-bar { position: sticky; top: 0; z-index: 12; padding: calc(max(var(--safe-top), 20px) + var(--sp-2)) var(--gutter) var(--sp-2); min-height: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top-bar .link-btn { padding: 0 var(--sp-4); }
+.page-head { padding-top: var(--sp-6); }
+
+/* ---------------------------------------- the payoff grid in the teasers */
+/* Header cells and rows share one three column grid, so "B: Low" and "B: High" sit over their columns. */
+.tg-grid { grid-template-columns: 64px 1fr 1fr; gap: var(--sp-2) var(--sp-2); }
+.tg-grid > .tg-row { display: contents; }
+.tg-grid > .tg-h, .tg-grid > .tg-row > .tg-h { align-self: center; }
+.tg-grid > b.tg-h { text-align: center; }
+.tg-cell { gap: var(--sp-2); }
+.teaser-out { min-height: 3.5em; }
+
+/* ------------------------------------------------------ no dead space on the home page */
+/* The cover starts at the top (it was centred in a full-height box, leaving a blank band above the hero) and ends
+   after its buttons. Acts are separated by one 56px step, and reserved result areas are only as tall as their text. */
+.cover { min-height: 0; justify-content: flex-start; padding: calc(max(var(--safe-top), 20px) + var(--sp-2)) 0 var(--sp-6); }
+.cover-hint { display: none; }
+.act { padding-top: 56px; padding-bottom: var(--sp-2); }
+.act-hyper { padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; }
+.meta-out { min-height: 0; margin-top: var(--sp-4); }
+.rules { margin: var(--sp-5) 0 0; }
+.fusion { min-height: 0; margin-top: var(--sp-4); }
+.act-wall .wall { margin-top: var(--sp-6); }
+.act-finale { padding-bottom: var(--sp-8); }
+
+/* --------------------------------------- previous / next: one card everywhere */
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin-top: var(--sp-8); }
+.pager .pager-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1); min-width: 0; min-height: 112px; padding: var(--sp-4); border: 1px solid var(--line); text-align: left; font: inherit; }
+.pager .pager-card:active { background: var(--c-faint); }
+.pager .pager-card.is-next { align-items: flex-end; text-align: right; }
+.pager .pager-card:only-child { grid-column: 1 / -1; }
+.pager-dir { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); font: 400 11px/1 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--text-2); }
+.pager-dir .ico { width: 16px; height: 16px; flex: none; }
+.pager-ref { font: 400 11px/1 var(--font-mono); letter-spacing: .08em; color: var(--text-3); }
+.pager-title { font: italic 300 20px/1.2 var(--font-display); overflow-wrap: anywhere; }
+.pager-games { margin: var(--sp-8) var(--gutter) 0; }
+
+/* ----------------------------- buttons inside cards fill the card, like every other button */
+:where(.finale, .teaser-body, .fusion, .meta-out, .worked) > .btn { display: flex; width: 100%; }
+.finale { padding: var(--sp-6) var(--sp-5); }
+.finale .btn { margin-top: var(--sp-5); }
+
+/* ---------------------------------------------------------- locked theory page */
+.screen.page:has(.read-bar.static) { padding-top: 0; }
+.read-bar.static { padding-top: max(var(--safe-top), 20px); margin-bottom: 0; }
+.locked .chapter-dots { margin: var(--sp-5) 0 var(--sp-4); }
+.locked .part > .muted { margin: 0; }
+.card-link { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--sp-1) var(--sp-3); margin-top: var(--sp-5); padding: var(--sp-4); border: 1px solid var(--line-strong); }
+.card-link:active { background: var(--c-faint); }
+.card-link .eyebrow { grid-column: 1 / -1; margin: 0 0 var(--sp-1); }
+.card-link b { font: italic 300 22px/1.2 var(--font-display); }
+.card-link .ico { width: 18px; height: 18px; flex: none; }
+
+/* =========================================================== update 4 */
+
+/* ------------------------------------------------ Parts list and text settings: nothing runs together */
+.jump li button { align-items: center; gap: var(--sp-4); min-height: 64px; padding: var(--sp-4) 0; }
+.jump-n { flex: none; }
+.jump-t { display: grid; gap: var(--sp-1); flex: 1; min-width: 0; }
+.jump-t b { font: italic 300 22px/1.15 var(--font-display); }
+.jump-t i { font: 300 13px/1.4 var(--font-body); font-style: normal; color: var(--text-3); }
+.jump-d { flex: none; }
+
+.set-row { gap: var(--sp-4); min-height: 64px; padding: var(--sp-3) 0; }
+.set-row > span:first-child { display: grid; gap: var(--sp-1); flex: 1; min-width: 0; }
+.set-row > span:first-child > i { display: block; font: 300 13px/1.4 var(--font-body); font-style: normal; color: var(--text-3); }
+.set-row .seg, .set-row .stepper, .set-row .btn, .set-row .switch { flex: none; }
+
+/* ------------------------------------------------------------------ the switch, one drawing, both uses */
+/* The reader menu puts aria-checked on the switch itself; the You page puts it on the row around it. Both now move. */
+.switch { width: 52px; height: 32px; padding: 0; }
+.switch::after { top: 4px; left: 4px; width: 22px; height: 22px; }
+.switch > span { display: none; }
+.switch[aria-checked="true"], [aria-checked="true"] > .switch { border-color: var(--rose-2); }
+.switch[aria-checked="true"]::after, [aria-checked="true"] > .switch::after { left: 26px; background: var(--rose-2); }
+
+/* ----------------------------------------------------------- Play: a dock, not a floating square */
+/* It is the top layer of the tab bar. It sits flush on it, has the same surface and edge, and it rises and falls with
+   it: when the tab bar slides away to give the text room, so does the dock. It is never over the text, never under
+   the bar, and never alone in the middle of the screen. */
+.play-dock { position: fixed; left: 0; right: 0; bottom: calc(var(--tab-h) + var(--safe-bottom)); z-index: 29; padding: var(--sp-3) var(--gutter); background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); transition: transform .35s var(--ease-out), opacity .25s; }
+.play-dock > .btn { display: flex; width: 100%; max-width: 520px; margin: 0 auto; }
+.play-dock.is-hidden { transform: translateY(calc(100% + var(--tab-h) + var(--safe-bottom) + 2px)); opacity: 0; pointer-events: none; }
+.screen.read { padding-bottom: calc(var(--safe-bottom) + var(--tab-h) + var(--btn-h) + var(--sp-8) + var(--sp-6)); }
+
+/* ---------------------------------- top bars on an installed (home screen) app: solid, and a little lower */
+/* On the home screen the status bar area belongs to the page. A see-through bar with blur showed the text scrolling
+   under it as a smear, so these bars are opaque, and they start a step lower than the safe area. */
+.read-bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: calc(var(--safe-top) + var(--sp-3)); }
+.rail { top: calc(52px + var(--sp-3) + var(--safe-top)); }
+.read-bar.static { padding-top: max(calc(var(--safe-top) + var(--sp-3)), 28px); }
+.top-bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; padding-top: calc(max(var(--safe-top), 12px) + var(--sp-4)); }
+
+/* ------------------------------------------------------------------- haptic overlay (core/HapticOverlay.ts) */
+:where(.tab, .btn, .icon-btn, .link-btn, .tool-btn, .dock-btn, .pager-card, .seg button, .stepper button, .rail button, .jump li button, .switch, .setting, .trow-play, .cdot) { position: relative; }
+.hx { position: absolute; inset: 0; z-index: 3; display: block; margin: 0; padding: 0; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+.hx > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+
+/* =========================================================== update 5 */
+
+/* ------------------------------------------- hypergame: an ordinary section, it scrolls like the rest of the page */
+.act-hyper { height: auto; max-width: 560px; padding: 56px var(--gutter) var(--sp-2); }
+.act-hyper > .display { margin: 0 0 var(--sp-5); }
+.act-hyper .act-viewport { flex: none; display: block; height: clamp(300px, 84vw, 400px); margin: 0; }
+.act-hyper .act-stage { height: 100%; }
+.act-hyper .act-seat { top: var(--sp-1); }
+.act-hyper .act-copy { margin: var(--sp-4) 0 0; min-height: 0; }
+.act-hyper .levels { margin: 0; gap: var(--sp-2); }
+.act-hyper .levels button { min-height: 60px; padding: var(--sp-3); }
+.act-hyper .act-level { margin: var(--sp-5) 0 var(--sp-2); min-height: 0; }
+.act-hyper .act-eyes { margin: 0; min-height: 0; }
+
+/* ----------------------------------- the ingredient counter keeps its distance from the circle */
+.crucible { margin-bottom: var(--sp-8); }
+.cr-count { bottom: calc(-1 * var(--sp-7)); }
+
+/* -------------- top bars: a little further below the part of the screen iOS softens under the status bar */
+.read-bar { padding-top: calc(var(--safe-top) + var(--sp-6)); }
+.rail { top: calc(52px + var(--sp-6) + var(--safe-top)); }
+.read-bar.static { padding-top: max(calc(var(--safe-top) + var(--sp-6)), 44px); }
+.top-bar { padding-top: calc(max(var(--safe-top), 12px) + 30px); }
+.screen.page { padding-top: calc(max(var(--safe-top), 20px) + 30px); }
+.screen.games-hub { padding-top: calc(max(var(--safe-top), 20px) + 32px); }
+.cover { padding-top: calc(max(var(--safe-top), 20px) + var(--sp-5)); }
+/* the Games page title block had no side padding, so it sat on the screen edge */
+.screen.games-hub .games-head { padding: var(--sp-2) var(--gutter) 0; }
+
+/* -------------------------------------------- segmented controls: room to press and room to read */
+.seg button, .seg-tight button { min-height: var(--btn-h); padding: 0 var(--sp-5); }
+.set-row .seg button { padding: 0 var(--sp-4); }
+
+/* =========================================================== update 6 */
+
+/* "More" / "Less": the clamp exists only while the text is collapsed. (The old rule clamped it always, so opening
+   changed the label but never the text.) */
+.clamp-body { display: block; overflow: visible; -webkit-line-clamp: unset; }
+.clamp.is-clamped .clamp-body { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp .more { display: inline-flex; align-items: center; margin-top: var(--sp-1); }
