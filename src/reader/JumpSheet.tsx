@@ -163,6 +163,17 @@ export function JumpSheet({ index, onGo, onClose }: Props) {
               </li>
             );
           })}
+          {catalog.span("conclusion") && (
+            <li>
+              <button type="button" className={`rd-srow${here.id === "conclusion" ? " rd-is-on" : ""}`} onClick={() => go(catalog.span("conclusion")!.start)}>
+                <span className="rd-srow__n">E</span>
+                <span className="rd-srow__main">
+                  <strong>Conclusion</strong>
+                  <small>{catalog.span("conclusion")!.count} pages</small>
+                </span>
+              </button>
+            </li>
+          )}
         </ul>
       ) : markKeys.length === 0 ? (
         <div className="rd-empty">
