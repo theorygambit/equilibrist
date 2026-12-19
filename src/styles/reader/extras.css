@@ -1,0 +1,10 @@
+/* Links out of the reader: home, and the games on Theory Gambit. */
+.rd-links { display: grid; gap: 0.5rem; margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+.rd-link { display: flex; align-items: center; gap: 0.7rem; min-height: 2.9rem; padding: 0 1rem; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 0.92rem; letter-spacing: 0.02em; transition: background 0.2s; }
+.rd-link:hover { background: var(--surface); }
+.rd-link svg { width: 18px; height: 18px; flex: none; color: var(--text-2); }
+.rd-link--solo { margin-top: 1rem; }
+.rd-welcome__mark img { filter: none; }
+.rd-viewer .rd-srow__n { font-family: var(--font-mono); }
+.rd-dock { grid-template-columns: 2.9rem 2.9rem minmax(6rem, 1fr) 2.9rem 2.9rem; width: min(100%, 26rem); }
+.rd-readout small { white-space: nowrap; }

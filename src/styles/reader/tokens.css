@@ -1,0 +1,23 @@
+/* Bridge: the reader was written with its own variable names. Here they are mapped onto the Theory Gambit tokens
+   (src/styles/tokens.css), so the reader follows the brand and its Void and Bone themes without a second palette. */
+:root {
+  --paper: var(--bg-2);
+  --raise: var(--bg-3);
+  --surface: var(--c-faint);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --gilt: var(--rose);
+  --gilt-bright: var(--rose-2);
+  --gilt-dim: color-mix(in srgb, var(--rose) 18%, transparent);
+  --gilt-ink: #08090b;
+  --lift: 0 14px 34px -14px rgba(0, 0, 0, 0.7);
+  --ease-settle: var(--ease-liturgy);
+  --dim: 1;
+  --scan-filter: brightness(var(--dim));
+}
+:root[data-theme="light"] {
+  --gilt-ink: #f3efe6;
+  --lift: 0 14px 34px -16px rgba(8, 9, 11, 0.4);
+}
+:root[data-tone="warm"] { --scan-filter: sepia(0.3) saturate(0.92) brightness(calc(var(--dim) * 0.97)); }
+:root[data-tone="night"] { --scan-filter: invert(0.9) hue-rotate(180deg) brightness(calc(var(--dim) * 0.92)) contrast(0.94); }
