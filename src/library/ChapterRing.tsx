@@ -9,8 +9,11 @@ import { router } from "../services/library";
  */
 export function ChapterRing({ currentId }: { currentId: string | null }) {
   useStore(reading);
-  const slots = catalog.slots;
-  const n = slots.length;
+  const items = [
+    ...catalog.slots.map((s) => ({ label: String(s.number), span: catalog.span(`ch${String(s.number).padStart(2, "0")}`) })),
+    { label: "E", span: catalog.span("conclusion") },
+  ];
+  const n = items.length;
   const R = 112;
   const cx = 140;
   const cy = 140;
@@ -26,13 +29,13 @@ export function ChapterRing({ currentId }: { currentId: string | null }) {
   const open = catalog.spans.filter((s) => s.kind === "chapter").length;
 
   return (
-    <div className="ring" role="group" aria-label={`The book as a ring of ${n} chapters. ${open} are open.`}>
+    <div className="ring" role="group" aria-label={`The book as a ring of ${n} parts. ${open} chapters are open.`}>
       <svg viewBox="0 0 280 280" className="ring-svg">
         <circle cx={cx} cy={cy} r={R - 18} className="ring-inner" />
-        {slots.map((slot, i) => {
+        {items.map((item, i) => {
           const a0 = (i / n) * Math.PI * 2 + gap / 2;
           const a1 = ((i + 1) / n) * Math.PI * 2 - gap / 2;
-          const span = catalog.span(`ch${String(slot.number).padStart(2, "0")}`);
+          const span = item.span;
           const share = span ? reading.countRead(catalog.keysOf(span)) / span.count : 0;
           const mid = (a0 + a1) / 2;
           const lx = cx + (R + 18) * Math.sin(mid);
@@ -43,17 +46,17 @@ export function ChapterRing({ currentId }: { currentId: string | null }) {
               <path d={arc(a0, a1, R)} className={span ? "ring-arc" : "ring-arc ring-arc--soon"} />
               {share > 0 && <path d={arc(a0, a0 + (a1 - a0) * share, R)} className="ring-arc ring-arc--read" />}
               <text x={lx} y={ly + 3} textAnchor="middle" className={`ring-n${span ? "" : " ring-n--soon"}`}>
-                {slot.number}
+                {item.label}
               </text>
               {here && <path className="ring-here" d={`M${cx + (R - 30) * Math.sin(mid)} ${cy - (R - 30) * Math.cos(mid) - 6}l6 6l-6 6l-6 -6z`} />}
             </>
           );
           return span ? (
-            <a key={slot.number} href={router.href(`read/${catalog.at(span.start).key}`)} onClick={(e) => { e.preventDefault(); router.go(`read/${catalog.at(span.start).key}`); }} aria-label={`Chapter ${slot.number}, ${span.title}, ${Math.round(share * 100)}% read`}>
+            <a key={item.label} href={router.href(`read/${catalog.at(span.start).key}`)} onClick={(e) => { e.preventDefault(); router.go(`read/${catalog.at(span.start).key}`); }} aria-label={`${span.name}, ${span.title}, ${Math.round(share * 100)}% read`}>
               {body}
             </a>
           ) : (
-            <g key={slot.number} aria-label={`Chapter ${slot.number}, soon`}>{body}</g>
+            <g key={item.label} aria-label={`${item.label === "E" ? "Closing" : `Chapter ${item.label}`}, soon`}>{body}</g>
           );
         })}
         <text x={cx} y={cy - 2} textAnchor="middle" className="ring-pct">{pct}%</text>

@@ -2,7 +2,7 @@ import { catalog } from "./BookCatalog";
 import type { Block, PageEntry } from "./types";
 
 /** Strips inline markup so text can be searched and shown. */
-export const plain = (s: string): string => s.replace(/\{\d+\}/g, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1");
+export const plain = (s: string): string => s.replace(/\{\d+\}/g, "").replace(/_\{([^}]+)\}/g, "$1").replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1");
 
 const norm = (s: string): string => plain(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
@@ -11,6 +11,7 @@ function blockText(b: Block): string {
     case "p":
     case "takeaway":
     case "try":
+    case "question":
       return b.text;
     case "pair":
       return `${b.a.label}. ${b.a.text} ${b.b.label}. ${b.b.text}`;

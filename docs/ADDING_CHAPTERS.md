@@ -36,7 +36,7 @@ The edition numbers chapters 1 to 14 with no gaps. The draft's own numbers (1, 2
 }
 ```
 
-Blocks: `p`, `pair`, `exhibit` (a table and/or a drawing), `figure`, `takeaway`, `try`. Inline markup: `**bold**`, `*italic*`, and `{3}` for a reading note. Exhibits are numbered 1, 2, 3 through the chapter. `mark` puts the stable diamond on a table cell.
+Blocks: `p`, `pair`, `exhibit` (a table and/or a drawing), `figure`, `takeaway`, `try`, `question`. An opener can set its own `credit` line. Inline markup: `**bold**`, `*italic*`, `a_{i}` for a subscript, and `{3}` for a reading note. Curly braces with words inside, such as `{Tea, Coffee}`, are plain text. Exhibits are numbered 1, 2, 3 through the chapter. `mark` puts the stable diamond on a table cell.
 
 ## A new drawing
 
@@ -44,4 +44,10 @@ Add an id to `FigureId` in `src/book/types.ts`, draw it in `src/figures/Figures.
 
 ## The conclusion
 
-Add a `conclusion` section in `BookCatalog.ts` the same way chapters are added (two pages, `kind: "conclusion"`). The reader, ring and contents already understand the kind.
+The two closing pages live in `src/data/conclusion.ts`. Page 1 is a normal page ending in a `question` block; page 2 has `kind: "closing"` and draws its credit from the book constants in `src/book/chapters.ts`. The reader, contents, ring, search and test already handle it.
+
+## Where the chapters stand
+
+All 14 chapters, the cover and the conclusion are in: 216 pages. Edition chapters 1 to 14 map to draft chapters 1, 2, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 17 (see `DRAFT_CHAPTERS`).
+
+Figure ids are shared across chapters. Each chapter's drawings use their own prefix (`c2`, `c3`, `bg`, `sc`, `rz` and so on) so ids never collide. When you add a drawing, add its id to `FigureId` in `src/book/types.ts` and to the `FIGURES` list in `tools/test-book.ts`.
